@@ -2,6 +2,7 @@ let point='O'
 let turns=document.getElementById('turn')
 let isActive=true;
 let counter=0;
+let matchstatus=true;
 
 function mark(id){
     if(isActive){
@@ -37,8 +38,9 @@ function mark(id){
 
 
         
+    }else if(isActive==false && matchstatus==false){
+        alert("Match has drawn !! Please restart.");
     }
-    
     else{
         alert(point + " is alread won !! Please restart.");
     }
@@ -91,6 +93,8 @@ function checkWinner(){
     }
     else if(isActive==true && counter==8){
         document.getElementById('result').innerHTML= "The Match is drawn";
+        isActive=false;
+        matchstatus=false;
         
     }
 }
